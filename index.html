@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<style>
+  :root {
+    --frame-color: #7a0000;
+    --frame-size: 20px;
+    --outline-color: #7a0000;
+    --glow-color: #ff1a1a;
+  }
+
+  html, body {
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  /* Fullscreen GIF background */
+  body {
+    background: url("Christmas Roblox Gif.gif") no-repeat center center;
+    background-size: cover;
+  }
+
+  /* Red frame */
+  .frame {
+    position: fixed;
+    inset: 0;
+    border: var(--frame-size) solid var(--frame-color);
+    pointer-events: none;
+    box-sizing: border-box;
+  }
+
+  /* Text block (RIGHT side) */
+  .text {
+    position: absolute;
+    top: 38%;
+    left: 70%;
+    transform: translate(-50%, -50%);
+    font-family: "Grenze Gotisch", serif;
+    text-align: center;
+  }
+
+  .text h1, .text h2 {
+    margin: 0;
+    color: white;
+    text-shadow:
+      -2px -2px 0 var(--outline-color),
+       2px -2px 0 var(--outline-color),
+      -2px  2px 0 var(--outline-color),
+       2px  2px 0 var(--outline-color),
+       0 0 12px var(--glow-color),
+       0 0 24px var(--glow-color);
+  }
+
+  .text h1 { font-size: 60px; }
+  .text h2 { margin-top: 10px; font-size: 32px; }
+
+  /* MUSIC BUTTON */
+  #music-btn {
+    position: fixed;
+    top: 30%;
+    left: 10px;
+    width: 60px;
+    height: 60px;
+    cursor: pointer;
+    z-index: 10;
+  }
+
+  /* SLIDE-OUT PLAYER */
+  #music-player {
+    position: fixed;
+    top: 25%;
+    left: -240px; /* hidden */
+    width: 220px;
+    padding: 15px;
+    background: #b10000;
+    border: 3px solid white;
+    transition: 0.35s ease;
+    color: white;
+    font-family: Arial, sans-serif;
+    z-index: 9;
+  }
+
+  #music-player.open {
+    left: 70px; /* slides out */
+  }
+
+  #music-player h3 {
+    margin: 0 0 10px 0;
+    font-size: 20px;
+  }
+
+  @import url('https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@700&display=swap');
+</style>
+</head>
+<body>
+
+<!-- MUSIC BUTTON -->
+<img id="music-btn" src="Roblox-Logo.png" alt="Music Button">
+
+<!-- SLIDE-OUT PLAYER -->
+<div id="music-player">
+  <h3>Music Player</h3>
+  <audio controls style="width: 100%;">
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+<div class="text">
+  <h1>GOD JUL!</h1>
+  <h2>Ã–nskar Tim WÃ¥rd Stare</h2>
+</div>
+
+<div class="frame"></div>
+
+<script>
+  const btn = document.getElementById("music-btn");
+  const player = document.getElementById("music-player");
+
+  btn.onclick = () => {
+    player.classList.toggle("open");
+  };
+</script>
+
+</body>
+</html>
+
